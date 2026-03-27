@@ -1,0 +1,981 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Amman Abid — Graphic Designer</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Mono:ital,wght@0,300;0,400;1,300&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --black: #0a0a0a;
+    --white: #f5f2eb;
+    --cream: #ede9df;
+    --accent: #c8f04a;
+    --muted: #5a5a52;
+    --border: rgba(90,90,82,0.18);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--black);
+    color: var(--white);
+    font-family: 'Syne', sans-serif;
+    cursor: none;
+    overflow-x: hidden;
+  }
+
+  /* CURSOR */
+  .cursor {
+    position: fixed; top: 0; left: 0; z-index: 9999;
+    pointer-events: none;
+  }
+  .cursor-dot {
+    width: 8px; height: 8px; background: var(--accent);
+    border-radius: 50%;
+    position: absolute; transform: translate(-50%,-50%);
+    transition: transform 0.1s;
+  }
+  .cursor-ring {
+    width: 36px; height: 36px;
+    border: 1px solid rgba(200,240,74,0.5);
+    border-radius: 50%;
+    position: absolute; transform: translate(-50%,-50%);
+    transition: width 0.3s, height 0.3s, background 0.3s;
+  }
+  body:has(a:hover) .cursor-ring,
+  body:has(button:hover) .cursor-ring {
+    width: 56px; height: 56px;
+    background: rgba(200,240,74,0.08);
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    padding: 28px 48px;
+    display: flex; align-items: center; justify-content: space-between;
+    mix-blend-mode: normal;
+  }
+  nav::before {
+    content: ''; position: absolute; inset: 0;
+    background: linear-gradient(to bottom, rgba(10,10,10,0.9) 0%, transparent 100%);
+    backdrop-filter: blur(0px);
+    pointer-events: none;
+  }
+  .nav-logo {
+    font-size: 13px; font-weight: 600; letter-spacing: 0.18em;
+    text-transform: uppercase; color: var(--accent);
+    font-family: 'DM Mono', monospace;
+    position: relative; z-index: 1;
+  }
+  .nav-links {
+    display: flex; gap: 40px; list-style: none;
+    position: relative; z-index: 1;
+  }
+  .nav-links a {
+    color: rgba(245,242,235,0.55); text-decoration: none;
+    font-size: 13px; font-weight: 500; letter-spacing: 0.08em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--white); }
+  .nav-cta {
+    position: relative; z-index: 1;
+    background: var(--accent); color: var(--black);
+    border: none; padding: 10px 24px;
+    font-family: 'Syne', sans-serif; font-size: 12px; font-weight: 700;
+    letter-spacing: 0.12em; text-transform: uppercase;
+    cursor: none;
+    transition: background 0.2s, transform 0.2s;
+    clip-path: polygon(6px 0%, 100% 0%, calc(100% - 6px) 100%, 0% 100%);
+  }
+  .nav-cta:hover { background: #d4f55c; transform: translateY(-1px); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-left {
+    display: flex; flex-direction: column; justify-content: flex-end;
+    padding: 0 48px 72px;
+    position: relative; z-index: 2;
+  }
+  .hero-tag {
+    font-family: 'DM Mono', monospace; font-size: 11px; font-weight: 300;
+    letter-spacing: 0.22em; text-transform: uppercase;
+    color: var(--accent); margin-bottom: 24px;
+    display: flex; align-items: center; gap: 12px;
+  }
+  .hero-tag::before {
+    content: ''; display: block; width: 32px; height: 1px; background: var(--accent);
+  }
+  .hero-name {
+    font-size: clamp(56px, 7vw, 104px);
+    font-weight: 800; line-height: 0.92;
+    letter-spacing: -0.03em;
+    margin-bottom: 32px;
+  }
+  .hero-name span {
+    display: block; color: transparent;
+    -webkit-text-stroke: 1px rgba(245,242,235,0.25);
+  }
+  .hero-desc {
+    font-size: 15px; font-weight: 400; line-height: 1.7;
+    color: rgba(245,242,235,0.5); max-width: 360px;
+    margin-bottom: 48px;
+  }
+  .hero-actions { display: flex; align-items: center; gap: 32px; }
+  .btn-primary {
+    background: var(--accent); color: var(--black);
+    padding: 16px 36px; border: none; text-decoration: none;
+    font-family: 'Syne', sans-serif; font-size: 13px; font-weight: 700;
+    letter-spacing: 0.1em; text-transform: uppercase;
+    clip-path: polygon(8px 0%, 100% 0%, calc(100% - 8px) 100%, 0% 100%);
+    transition: transform 0.2s, background 0.2s;
+    display: inline-block;
+  }
+  .btn-primary:hover { background: #d4f55c; transform: translateY(-2px); }
+  .btn-ghost {
+    color: rgba(245,242,235,0.55); text-decoration: none;
+    font-size: 13px; font-weight: 500; letter-spacing: 0.08em;
+    text-transform: uppercase; display: flex; align-items: center; gap: 8px;
+    transition: color 0.2s;
+  }
+  .btn-ghost:hover { color: var(--white); }
+  .btn-ghost::after {
+    content: '→'; transition: transform 0.2s;
+  }
+  .btn-ghost:hover::after { transform: translateX(4px); }
+
+  .hero-right {
+    position: relative; display: flex;
+    align-items: flex-end; justify-content: center;
+    overflow: hidden;
+  }
+  .hero-visual {
+    position: absolute; inset: 0;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .hero-circle-bg {
+    position: absolute;
+    width: 520px; height: 520px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 40% 40%, rgba(200,240,74,0.08) 0%, transparent 70%);
+    top: 50%; left: 50%; transform: translate(-50%,-50%);
+    animation: pulse 4s ease-in-out infinite;
+  }
+  @keyframes pulse {
+    0%,100% { transform: translate(-50%,-50%) scale(1); opacity: 1; }
+    50% { transform: translate(-50%,-50%) scale(1.05); opacity: 0.7; }
+  }
+  .hero-grid-lines {
+    position: absolute; inset: 0; pointer-events: none;
+    background-image:
+      linear-gradient(rgba(200,240,74,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(200,240,74,0.04) 1px, transparent 1px);
+    background-size: 60px 60px;
+  }
+  .hero-badge {
+    position: absolute; bottom: 72px; right: 48px;
+    display: flex; flex-direction: column; align-items: flex-end;
+    gap: 4px;
+  }
+  .badge-num {
+    font-size: 72px; font-weight: 800; line-height: 1;
+    color: transparent; -webkit-text-stroke: 1px rgba(200,240,74,0.3);
+    font-variant-numeric: tabular-nums;
+  }
+  .badge-label {
+    font-family: 'DM Mono', monospace; font-size: 10px;
+    color: rgba(245,242,235,0.35); letter-spacing: 0.15em;
+    text-transform: uppercase;
+  }
+  .hero-scroll {
+    position: absolute; bottom: 48px; left: 50%;
+    transform: translateX(-50%); z-index: 2;
+    font-family: 'DM Mono', monospace; font-size: 10px;
+    color: rgba(245,242,235,0.3); letter-spacing: 0.2em;
+    text-transform: uppercase;
+    display: flex; align-items: center; gap: 12px;
+  }
+  .scroll-line {
+    width: 1px; height: 48px; background: rgba(200,240,74,0.3);
+    animation: scrollDown 2s ease-in-out infinite;
+    transform-origin: top;
+  }
+  @keyframes scrollDown {
+    0% { transform: scaleY(0); opacity: 0; }
+    50% { transform: scaleY(1); opacity: 1; }
+    100% { transform: scaleY(0) translateY(100%); opacity: 0; }
+  }
+
+  /* MARQUEE */
+  .marquee-wrap {
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    padding: 18px 0; overflow: hidden;
+    background: rgba(200,240,74,0.03);
+  }
+  .marquee-track {
+    display: flex; gap: 64px; width: max-content;
+    animation: marquee 20s linear infinite;
+  }
+  .marquee-item {
+    display: flex; align-items: center; gap: 24px; white-space: nowrap;
+    font-family: 'DM Mono', monospace; font-size: 11px;
+    letter-spacing: 0.18em; text-transform: uppercase;
+    color: rgba(245,242,235,0.3);
+  }
+  .marquee-dot {
+    width: 4px; height: 4px; background: var(--accent);
+    border-radius: 50%; flex-shrink: 0;
+  }
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  /* ABOUT */
+  .about {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 0; border-bottom: 1px solid var(--border);
+  }
+  .about-text {
+    padding: 96px 48px;
+    border-right: 1px solid var(--border);
+  }
+  .section-label {
+    font-family: 'DM Mono', monospace; font-size: 11px; font-weight: 300;
+    letter-spacing: 0.22em; text-transform: uppercase;
+    color: var(--accent); margin-bottom: 40px;
+    display: flex; align-items: center; gap: 12px;
+  }
+  .section-label::before {
+    content: ''; width: 24px; height: 1px; background: var(--accent);
+  }
+  .about-headline {
+    font-size: clamp(32px, 3.5vw, 52px); font-weight: 700; line-height: 1.1;
+    letter-spacing: -0.025em; margin-bottom: 28px;
+  }
+  .about-headline em { font-style: italic; color: var(--accent); }
+  .about-body {
+    font-size: 15px; line-height: 1.8; color: rgba(245,242,235,0.5);
+    max-width: 440px;
+  }
+  .about-stats {
+    padding: 96px 48px;
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 0; align-content: start;
+  }
+  .stat-item {
+    padding: 40px; border-right: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+  .stat-item:nth-child(even) { border-right: none; }
+  .stat-item:nth-child(3), .stat-item:nth-child(4) { border-bottom: none; }
+  .stat-num {
+    font-size: 52px; font-weight: 800; line-height: 1;
+    letter-spacing: -0.04em; color: var(--accent);
+    margin-bottom: 8px;
+  }
+  .stat-label {
+    font-family: 'DM Mono', monospace; font-size: 11px;
+    color: rgba(245,242,235,0.4); letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  /* SKILLS */
+  .skills {
+    padding: 96px 48px;
+    border-bottom: 1px solid var(--border);
+  }
+  .skills-header {
+    display: flex; justify-content: space-between; align-items: flex-end;
+    margin-bottom: 64px;
+  }
+  .skills-title {
+    font-size: clamp(40px, 4.5vw, 68px); font-weight: 800;
+    letter-spacing: -0.03em; line-height: 1;
+  }
+  .skills-grid {
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    gap: 0;
+  }
+  .skill-card {
+    padding: 32px; border-right: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    transition: background 0.3s;
+    position: relative; overflow: hidden;
+  }
+  .skill-card:nth-child(4n) { border-right: none; }
+  .skill-card:nth-last-child(-n+4) { border-bottom: none; }
+  .skill-card:hover { background: rgba(200,240,74,0.04); }
+  .skill-icon {
+    font-size: 28px; margin-bottom: 20px;
+    display: block;
+  }
+  .skill-name {
+    font-size: 15px; font-weight: 600; margin-bottom: 8px;
+  }
+  .skill-desc {
+    font-family: 'DM Mono', monospace; font-size: 11px;
+    color: rgba(245,242,235,0.35); line-height: 1.6;
+  }
+  .skill-bar {
+    position: absolute; bottom: 0; left: 0;
+    height: 2px; background: var(--accent);
+    transition: width 1s ease-out;
+  }
+
+  /* WORK */
+  .work { padding: 96px 48px; border-bottom: 1px solid var(--border); }
+  .work-header {
+    display: flex; justify-content: space-between; align-items: flex-end;
+    margin-bottom: 64px;
+  }
+  .work-title {
+    font-size: clamp(40px, 4.5vw, 68px); font-weight: 800;
+    letter-spacing: -0.03em; line-height: 1;
+  }
+  .view-all {
+    font-family: 'DM Mono', monospace; font-size: 11px;
+    letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--accent); text-decoration: none;
+    display: flex; align-items: center; gap: 8px;
+    padding-bottom: 2px; border-bottom: 1px solid rgba(200,240,74,0.3);
+    transition: gap 0.2s;
+  }
+  .view-all:hover { gap: 16px; }
+
+  /* FEATURED PROJECT */
+  .project-featured {
+    display: grid; grid-template-columns: 1.4fr 1fr;
+    gap: 0; border: 1px solid var(--border);
+    margin-bottom: 2px;
+    overflow: hidden;
+    transition: border-color 0.3s;
+  }
+  .project-featured:hover { border-color: rgba(200,240,74,0.3); }
+  .project-img {
+    aspect-ratio: 16/10; overflow: hidden; position: relative;
+    background: #111;
+  }
+  .project-img img {
+    width: 100%; height: 100%; object-fit: cover;
+    transition: transform 0.6s ease, filter 0.6s ease;
+    filter: brightness(0.85) saturate(0.7);
+  }
+  .project-featured:hover .project-img img {
+    transform: scale(1.04);
+    filter: brightness(0.95) saturate(1);
+  }
+  .project-img-placeholder {
+    width: 100%; height: 100%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 48px; opacity: 0.15;
+  }
+  .project-info {
+    padding: 40px; display: flex; flex-direction: column;
+    justify-content: space-between;
+    border-left: 1px solid var(--border);
+  }
+  .project-number {
+    font-family: 'DM Mono', monospace; font-size: 11px;
+    color: rgba(245,242,235,0.3); letter-spacing: 0.15em;
+  }
+  .project-title {
+    font-size: 24px; font-weight: 700; line-height: 1.2;
+    letter-spacing: -0.02em; margin-bottom: 12px;
+  }
+  .project-desc {
+    font-size: 13px; line-height: 1.7;
+    color: rgba(245,242,235,0.45); margin-bottom: 24px; flex: 1;
+  }
+  .project-tags {
+    display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 28px;
+  }
+  .tag {
+    font-family: 'DM Mono', monospace; font-size: 10px;
+    letter-spacing: 0.1em; text-transform: uppercase;
+    padding: 5px 12px; border: 1px solid var(--border);
+    color: rgba(245,242,235,0.45);
+  }
+  .project-link {
+    font-family: 'DM Mono', monospace; font-size: 11px;
+    letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--accent); text-decoration: none;
+    display: flex; align-items: center; gap: 8px;
+    transition: gap 0.2s;
+  }
+  .project-link:hover { gap: 16px; }
+
+  /* GRID PROJECTS */
+  .projects-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 2px; margin-top: 2px;
+  }
+  .project-card {
+    border: 1px solid var(--border); overflow: hidden;
+    transition: border-color 0.3s;
+    position: relative;
+  }
+  .project-card:hover { border-color: rgba(200,240,74,0.3); }
+  .project-card .project-img { aspect-ratio: 4/3; }
+  .project-card-info { padding: 24px; }
+  .project-card-num {
+    font-family: 'DM Mono', monospace; font-size: 10px;
+    color: rgba(245,242,235,0.25); margin-bottom: 8px;
+  }
+  .project-card-title {
+    font-size: 16px; font-weight: 600;
+    letter-spacing: -0.015em; margin-bottom: 8px;
+    line-height: 1.3;
+  }
+  .project-card-type {
+    font-family: 'DM Mono', monospace; font-size: 10px;
+    color: var(--accent); letter-spacing: 0.12em; text-transform: uppercase;
+  }
+  .project-hover-overlay {
+    position: absolute; inset: 0;
+    background: rgba(10,10,10,0.85);
+    display: flex; align-items: center; justify-content: center;
+    opacity: 0; transition: opacity 0.3s;
+  }
+  .project-card:hover .project-hover-overlay { opacity: 1; }
+  .hover-text {
+    font-family: 'DM Mono', monospace; font-size: 11px;
+    letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--accent);
+  }
+
+  /* PROCESS */
+  .process {
+    padding: 96px 48px; border-bottom: 1px solid var(--border);
+    background: var(--white); color: var(--black);
+  }
+  .process .section-label { color: #5a7a00; }
+  .process .section-label::before { background: #5a7a00; }
+  .process-title {
+    font-size: clamp(40px, 4.5vw, 68px); font-weight: 800;
+    letter-spacing: -0.03em; line-height: 1; margin-bottom: 72px;
+  }
+  .process-steps {
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    gap: 0;
+  }
+  .process-step {
+    padding: 40px 32px;
+    border-right: 1px solid rgba(10,10,10,0.1);
+    position: relative;
+  }
+  .process-step:last-child { border-right: none; }
+  .step-num {
+    font-family: 'DM Mono', monospace; font-size: 11px;
+    color: rgba(10,10,10,0.3); letter-spacing: 0.15em;
+    margin-bottom: 32px;
+  }
+  .step-title {
+    font-size: 20px; font-weight: 700; margin-bottom: 16px;
+    letter-spacing: -0.02em;
+  }
+  .step-desc {
+    font-size: 14px; line-height: 1.7; color: rgba(10,10,10,0.55);
+  }
+  .step-accent {
+    position: absolute; top: 0; left: 32px;
+    width: 32px; height: 2px; background: #c8f04a;
+  }
+
+  /* CONTACT */
+  .contact {
+    padding: 120px 48px;
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 0;
+  }
+  .contact-left { padding-right: 80px; }
+  .contact-title {
+    font-size: clamp(52px, 5.5vw, 88px); font-weight: 800;
+    letter-spacing: -0.04em; line-height: 0.9;
+    margin-bottom: 36px;
+  }
+  .contact-title span { color: var(--accent); }
+  .contact-subtitle {
+    font-size: 16px; line-height: 1.7;
+    color: rgba(245,242,235,0.45); margin-bottom: 48px;
+  }
+  .contact-links { display: flex; flex-direction: column; gap: 16px; }
+  .contact-link {
+    display: flex; align-items: center; gap: 16px; text-decoration: none;
+    color: rgba(245,242,235,0.55); font-size: 14px;
+    font-family: 'DM Mono', monospace; letter-spacing: 0.06em;
+    transition: color 0.2s, gap 0.2s;
+    padding: 12px 0; border-bottom: 1px solid var(--border);
+  }
+  .contact-link:hover { color: var(--white); gap: 24px; }
+  .contact-link-icon { font-size: 18px; flex-shrink: 0; }
+  .contact-right {
+    padding-left: 80px; border-left: 1px solid var(--border);
+    display: flex; flex-direction: column; justify-content: center; gap: 24px;
+  }
+  .contact-form-group { display: flex; flex-direction: column; gap: 8px; }
+  .form-label {
+    font-family: 'DM Mono', monospace; font-size: 10px;
+    color: rgba(245,242,235,0.35); letter-spacing: 0.18em; text-transform: uppercase;
+  }
+  .form-input, .form-textarea {
+    background: transparent; border: none; border-bottom: 1px solid var(--border);
+    color: var(--white); font-family: 'Syne', sans-serif; font-size: 15px;
+    padding: 12px 0; outline: none;
+    transition: border-color 0.2s;
+  }
+  .form-input:focus, .form-textarea:focus { border-color: var(--accent); }
+  .form-textarea { resize: none; height: 100px; }
+  .form-submit {
+    background: var(--accent); color: var(--black); border: none;
+    padding: 18px 40px; font-family: 'Syne', sans-serif;
+    font-size: 13px; font-weight: 700; letter-spacing: 0.1em;
+    text-transform: uppercase; cursor: none;
+    clip-path: polygon(8px 0%, 100% 0%, calc(100% - 8px) 100%, 0% 100%);
+    align-self: flex-start;
+    transition: background 0.2s, transform 0.2s;
+  }
+  .form-submit:hover { background: #d4f55c; transform: translateY(-2px); }
+
+  /* FOOTER */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 28px 48px;
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .footer-copy {
+    font-family: 'DM Mono', monospace; font-size: 11px;
+    color: rgba(245,242,235,0.25); letter-spacing: 0.1em;
+  }
+  .footer-back {
+    display: flex; align-items: center; gap: 8px;
+    font-family: 'DM Mono', monospace; font-size: 11px;
+    color: rgba(245,242,235,0.3); text-decoration: none;
+    letter-spacing: 0.1em; text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  .footer-back:hover { color: var(--accent); }
+
+  /* REVEAL ANIMATIONS */
+  .reveal { opacity: 0; transform: translateY(32px); transition: opacity 0.7s ease, transform 0.7s ease; }
+  .reveal.visible { opacity: 1; transform: none; }
+
+  /* RESPONSIVE */
+  @media (max-width: 900px) {
+    nav { padding: 24px; }
+    .nav-links { display: none; }
+    .hero { grid-template-columns: 1fr; }
+    .hero-right { display: none; }
+    .hero-left { padding: 120px 24px 72px; }
+    .about { grid-template-columns: 1fr; }
+    .about-text { border-right: none; border-bottom: 1px solid var(--border); padding: 64px 24px; }
+    .about-stats { grid-template-columns: 1fr 1fr; padding: 48px 24px; }
+    .skills { padding: 64px 24px; }
+    .skills-grid { grid-template-columns: 1fr 1fr; }
+    .work { padding: 64px 24px; }
+    .project-featured { grid-template-columns: 1fr; }
+    .project-info { border-left: none; border-top: 1px solid var(--border); }
+    .projects-grid { grid-template-columns: 1fr 1fr; }
+    .process { padding: 64px 24px; }
+    .process-steps { grid-template-columns: 1fr 1fr; }
+    .process-step { border-bottom: 1px solid rgba(10,10,10,0.1); }
+    .contact { grid-template-columns: 1fr; padding: 64px 24px; }
+    .contact-left { padding-right: 0; margin-bottom: 48px; }
+    .contact-right { padding-left: 0; border-left: none; border-top: 1px solid var(--border); padding-top: 48px; }
+    footer { padding: 24px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- CURSOR -->
+<div class="cursor" id="cursor">
+  <div class="cursor-ring" id="cursorRing"></div>
+  <div class="cursor-dot" id="cursorDot"></div>
+</div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">AA / Studio</div>
+  <ul class="nav-links">
+    <li><a href="#work">Work</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#process">Process</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <button class="nav-cta" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Hire Me</button>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <div class="hero-tag reveal">Available for Projects</div>
+    <h1 class="hero-name reveal">
+      Amman
+      <span>Abid</span>
+    </h1>
+    <p class="hero-desc reveal">Graphic Designer crafting visual identities, digital experiences & brand stories that leave a lasting impression.</p>
+    <div class="hero-actions reveal">
+      <a href="#work" class="btn-primary">View Work</a>
+      <a href="#contact" class="btn-ghost">Let's Talk</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-visual">
+      <div class="hero-grid-lines"></div>
+      <div class="hero-circle-bg"></div>
+    </div>
+    <div class="hero-badge">
+      <div class="badge-num">11+</div>
+      <div class="badge-label">Projects Live</div>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <div class="scroll-line"></div>
+    Scroll
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-wrap">
+  <div class="marquee-track">
+    <div class="marquee-item"><span class="marquee-dot"></span>UI/UX Design</div>
+    <div class="marquee-item"><span class="marquee-dot"></span>Brand Identity</div>
+    <div class="marquee-item"><span class="marquee-dot"></span>Packaging Design</div>
+    <div class="marquee-item"><span class="marquee-dot"></span>Web Design</div>
+    <div class="marquee-item"><span class="marquee-dot"></span>Social Media</div>
+    <div class="marquee-item"><span class="marquee-dot"></span>Logo Design</div>
+    <div class="marquee-item"><span class="marquee-dot"></span>Mobile App UI</div>
+    <div class="marquee-item"><span class="marquee-dot"></span>Visual Identity</div>
+    <!-- REPEAT -->
+    <div class="marquee-item"><span class="marquee-dot"></span>UI/UX Design</div>
+    <div class="marquee-item"><span class="marquee-dot"></span>Brand Identity</div>
+    <div class="marquee-item"><span class="marquee-dot"></span>Packaging Design</div>
+    <div class="marquee-item"><span class="marquee-dot"></span>Web Design</div>
+    <div class="marquee-item"><span class="marquee-dot"></span>Social Media</div>
+    <div class="marquee-item"><span class="marquee-dot"></span>Logo Design</div>
+    <div class="marquee-item"><span class="marquee-dot"></span>Mobile App UI</div>
+    <div class="marquee-item"><span class="marquee-dot"></span>Visual Identity</div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="about-text">
+    <div class="section-label reveal">About Me</div>
+    <h2 class="about-headline reveal">
+      Design is how I<br>
+      <em>communicate</em><br>
+      without words.
+    </h2>
+    <p class="about-body reveal">
+      I'm Amman Abid, a Graphic Designer based in Lahore, Pakistan. Currently working at Buzz Interactive, I specialize in creating visual experiences — from brand identities and packaging to full UI/UX systems. I believe great design is felt before it's understood.
+    </p>
+  </div>
+  <div class="about-stats reveal">
+    <div class="stat-item">
+      <div class="stat-num">5+</div>
+      <div class="stat-label">Years Active</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">11+</div>
+      <div class="stat-label">Projects</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">45</div>
+      <div class="stat-label">Appreciations</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">1.2K</div>
+      <div class="stat-label">Project Views</div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section class="skills" id="skills">
+  <div class="skills-header">
+    <h2 class="skills-title reveal">What I Do</h2>
+  </div>
+  <div class="skills-grid">
+    <div class="skill-card reveal">
+      <span class="skill-icon">◻</span>
+      <div class="skill-name">UI/UX Design</div>
+      <div class="skill-desc">Web & mobile interfaces with clean, user-centered design systems.</div>
+      <div class="skill-bar" style="width: 90%;"></div>
+    </div>
+    <div class="skill-card reveal">
+      <span class="skill-icon">◈</span>
+      <div class="skill-name">Brand Identity</div>
+      <div class="skill-desc">Logos, brand systems & visual identities built to last.</div>
+      <div class="skill-bar" style="width: 85%;"></div>
+    </div>
+    <div class="skill-card reveal">
+      <span class="skill-icon">⬡</span>
+      <div class="skill-name">Packaging Design</div>
+      <div class="skill-desc">Product packaging that stands out on shelf and in the hand.</div>
+      <div class="skill-bar" style="width: 80%;"></div>
+    </div>
+    <div class="skill-card reveal">
+      <span class="skill-icon">▣</span>
+      <div class="skill-name">Social Media</div>
+      <div class="skill-desc">Scroll-stopping posts, banners & campaign graphics.</div>
+      <div class="skill-bar" style="width: 88%;"></div>
+    </div>
+  </div>
+</section>
+
+<!-- WORK -->
+<section class="work" id="work">
+  <div class="work-header">
+    <h2 class="work-title reveal">Selected<br>Work</h2>
+    <a href="https://www.behance.net/ammanabid" target="_blank" class="view-all reveal">View All on Behance →</a>
+  </div>
+
+  <!-- Featured -->
+  <div class="project-featured reveal">
+    <div class="project-img">
+      <img
+        src="https://mir-s3-cdn-cf.behance.net/projects/404/a52467217618735.Y3JvcCwxNzM0LDEzNTcsOTQsMA.jpg"
+        alt="Packaging Design"
+        onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'"
+      >
+      <div class="project-img-placeholder" style="display:none">📦</div>
+    </div>
+    <div class="project-info">
+      <div class="project-number">— 01 / Featured</div>
+      <div>
+        <div class="project-title">Portfolio of Packaging Design</div>
+        <p class="project-desc">A comprehensive packaging design portfolio showcasing creative solutions for product presentation, shelf appeal, and brand consistency across various industries.</p>
+        <div class="project-tags">
+          <span class="tag">Packaging</span>
+          <span class="tag">Branding</span>
+          <span class="tag">Print</span>
+        </div>
+      </div>
+      <a href="https://www.behance.net/gallery/217618735/Portfolio-of-Packaging-Design" target="_blank" class="project-link">View Project →</a>
+    </div>
+  </div>
+
+  <!-- Grid -->
+  <div class="projects-grid">
+    <div class="project-card reveal">
+      <div class="project-img">
+        <img src="https://mir-s3-cdn-cf.behance.net/projects/404/b45067170882909.Y3JvcCw4MDgsNjMyLDAsMA.jpg" alt="Sight Pakistan UI" onerror="this.style.display='none'">
+        <div class="project-hover-overlay"><span class="hover-text">View →</span></div>
+      </div>
+      <div class="project-card-info">
+        <div class="project-card-num">02</div>
+        <div class="project-card-title">Sight Pakistan UI</div>
+        <div class="project-card-type">Web UI Design</div>
+      </div>
+    </div>
+    <div class="project-card reveal">
+      <div class="project-img">
+        <img src="https://mir-s3-cdn-cf.behance.net/projects/404/1e720c170882021.Y3JvcCw4MDgsNjMyLDAsMA.jpg" alt="CAMD Dashboard" onerror="this.style.display='none'">
+        <div class="project-hover-overlay"><span class="hover-text">View →</span></div>
+      </div>
+      <div class="project-card-info">
+        <div class="project-card-num">03</div>
+        <div class="project-card-title">Customer Account Management Dashboard</div>
+        <div class="project-card-type">Dashboard UI</div>
+      </div>
+    </div>
+    <div class="project-card reveal">
+      <div class="project-img">
+        <img src="https://mir-s3-cdn-cf.behance.net/projects/404/3d25ce152401601.Y3JvcCw4MDgsNjMyLDAsMA.jpg" alt="Pizzeria App" onerror="this.style.display='none'">
+        <div class="project-hover-overlay"><span class="hover-text">View →</span></div>
+      </div>
+      <div class="project-card-info">
+        <div class="project-card-num">04</div>
+        <div class="project-card-title">Pizzeria Mobile App UI/UX</div>
+        <div class="project-card-type">Mobile Design</div>
+      </div>
+    </div>
+    <div class="project-card reveal">
+      <div class="project-img">
+        <img src="https://mir-s3-cdn-cf.behance.net/projects/404/a91ea6170879885.Y3JvcCw4MDgsNjMyLDAsMA.jpg" alt="QR Scanner" onerror="this.style.display='none'">
+        <div class="project-hover-overlay"><span class="hover-text">View →</span></div>
+      </div>
+      <div class="project-card-info">
+        <div class="project-card-num">05</div>
+        <div class="project-card-title">QR Scanner App UI Design</div>
+        <div class="project-card-type">Mobile Design</div>
+      </div>
+    </div>
+    <div class="project-card reveal">
+      <div class="project-img">
+        <img src="https://mir-s3-cdn-cf.behance.net/projects/404/caa309146175351.Y3JvcCw4MDgsNjMyLDAsMA.jpg" alt="Hi Logistics" onerror="this.style.display='none'">
+        <div class="project-hover-overlay"><span class="hover-text">View →</span></div>
+      </div>
+      <div class="project-card-info">
+        <div class="project-card-num">06</div>
+        <div class="project-card-title">Hi Logistics Website UI/UX</div>
+        <div class="project-card-type">Web Design</div>
+      </div>
+    </div>
+    <div class="project-card reveal">
+      <div class="project-img">
+        <img src="https://mir-s3-cdn-cf.behance.net/projects/404/6203ba166890799.Y3JvcCw4MDgsNjMyLDAsMA.jpg" alt="Saudi Aviation Club" onerror="this.style.display='none'">
+        <div class="project-hover-overlay"><span class="hover-text">View →</span></div>
+      </div>
+      <div class="project-card-info">
+        <div class="project-card-num">07</div>
+        <div class="project-card-title">Saudi Aviation Club UI Design</div>
+        <div class="project-card-type">Web UI Design</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section class="process" id="process">
+  <div class="section-label">How I Work</div>
+  <h2 class="process-title reveal">My Process</h2>
+  <div class="process-steps">
+    <div class="process-step reveal">
+      <div class="step-accent"></div>
+      <div class="step-num">01</div>
+      <div class="step-title">Discover</div>
+      <p class="step-desc">Deep dive into your brand, goals and audience. Understanding the brief before touching a single pixel.</p>
+    </div>
+    <div class="process-step reveal">
+      <div class="step-accent"></div>
+      <div class="step-num">02</div>
+      <div class="step-title">Define</div>
+      <p class="step-desc">Strategy meets creativity. Mood boards, concept exploration and visual direction that aligns with your vision.</p>
+    </div>
+    <div class="process-step reveal">
+      <div class="step-accent"></div>
+      <div class="step-num">03</div>
+      <div class="step-title">Design</div>
+      <p class="step-desc">Crafting refined, intentional visuals that communicate clearly, beautifully and with purpose.</p>
+    </div>
+    <div class="process-step reveal">
+      <div class="step-accent"></div>
+      <div class="step-num">04</div>
+      <div class="step-title">Deliver</div>
+      <p class="step-desc">Polished, production-ready files with revisions and full handoff support until you're satisfied.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="contact-left">
+    <div class="section-label reveal">Get In Touch</div>
+    <h2 class="contact-title reveal">Let's Build<br><span>Something</span><br>Great.</h2>
+    <p class="contact-subtitle reveal">Open for freelance, full-time roles and collaborations. Based in Lahore — working globally.</p>
+    <div class="contact-links reveal">
+      <a href="https://www.behance.net/ammanabid" target="_blank" class="contact-link">
+        <span class="contact-link-icon">◈</span> behance.net/ammanabid
+      </a>
+      <a href="http://instagram.com/real_amman_abid" target="_blank" class="contact-link">
+        <span class="contact-link-icon">◻</span> @real_amman_abid
+      </a>
+      <a href="http://linkedin.com/in/amman-abid-17995a203/" target="_blank" class="contact-link">
+        <span class="contact-link-icon">▣</span> Amman Abid — LinkedIn
+      </a>
+    </div>
+  </div>
+  <div class="contact-right reveal">
+    <div class="contact-form-group">
+      <label class="form-label">Your Name</label>
+      <input class="form-input" type="text" placeholder="John Doe">
+    </div>
+    <div class="contact-form-group">
+      <label class="form-label">Email Address</label>
+      <input class="form-input" type="email" placeholder="hello@company.com">
+    </div>
+    <div class="contact-form-group">
+      <label class="form-label">Tell me about your project</label>
+      <textarea class="form-textarea" placeholder="I need a brand identity for..."></textarea>
+    </div>
+    <button class="form-submit">Send Message</button>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-copy">© 2025 Amman Abid. All rights reserved.</div>
+  <a href="#" class="footer-back">Back to Top ↑</a>
+</footer>
+
+<script>
+  // Custom cursor
+  const cursor = document.getElementById('cursor');
+  const dot = document.getElementById('cursorDot');
+  const ring = document.getElementById('cursorRing');
+  let mx = 0, my = 0, rx = 0, ry = 0;
+
+  document.addEventListener('mousemove', e => {
+    mx = e.clientX; my = e.clientY;
+    dot.style.left = mx + 'px';
+    dot.style.top = my + 'px';
+  });
+
+  function animRing() {
+    rx += (mx - rx) * 0.12;
+    ry += (my - ry) * 0.12;
+    ring.style.left = rx + 'px';
+    ring.style.top = ry + 'px';
+    requestAnimationFrame(animRing);
+  }
+  animRing();
+
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => {
+          entry.target.classList.add('visible');
+        }, 80 * (Array.from(entry.target.parentNode.children).indexOf(entry.target) % 4));
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.15 });
+  reveals.forEach(el => observer.observe(el));
+
+  // Animate skill bars on scroll
+  const skillBars = document.querySelectorAll('.skill-bar');
+  skillBars.forEach(bar => {
+    const targetWidth = bar.style.width;
+    bar.style.width = '0%';
+    const barObserver = new IntersectionObserver(entries => {
+      if (entries[0].isIntersecting) {
+        bar.style.width = targetWidth;
+        barObserver.disconnect();
+      }
+    }, { threshold: 0.5 });
+    barObserver.observe(bar);
+  });
+
+  // Project cards click to behance
+  const projectLinks = [
+    'https://www.behance.net/gallery/170882909/Sight-Pakistan-UI',
+    'https://www.behance.net/gallery/170882021/Customer-Account-Management-Dashboard-(CAMD)',
+    'https://www.behance.net/gallery/152401601/Pizzeria-Mobile-App-UIUX-Design',
+    'https://www.behance.net/gallery/170879885/QR-Scanner-App-UI-Design',
+    'https://www.behance.net/gallery/146175351/Hi-Logistics-Website-UIUX-Design',
+    'https://www.behance.net/gallery/166890799/Saudi-Aviation-Club-UI-Design',
+  ];
+  document.querySelectorAll('.project-card').forEach((card, i) => {
+    card.style.cursor = 'none';
+    card.addEventListener('click', () => {
+      if (projectLinks[i]) window.open(projectLinks[i], '_blank');
+    });
+  });
+</script>
+</body>
+</html>
